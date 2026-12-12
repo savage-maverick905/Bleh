@@ -17,27 +17,27 @@ function isVideoFile(filePath) {
 
 function cleanTitle(raw) {
   return raw
-    .replace(/\.[^/.]+$/, '')
+    .replace(/\.(mp4|mkv|webm|avi|mov|m4v|ts|flv|wmv|srt|vtt)$/i, '')
     .replace(/[._]+/g, ' ')
     .replace(/\b(1080p|720p|2160p|4k|bluray|brrip|web-dl|webrip|hdtv|x264|x265|hevc|aac|dts|ac3|10bit|hdr|remux|yify|rarbg)\b/gi, '')
-    .replace(/[\[\(]\s*[\]\)]/g, '')
+    .replace(/[\[(]\s*[\])]/g, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }
 
 function extractYear(text) {
-  const match = text.match(/[\(\[\.\s](19\d{2}|20\d{2})[\)\]\.\s$]/);
+  const match = text.match(/[(\[.\s](19\d{2}|20\d{2})(?:[)\].\s]|$)/);
   return match ? parseInt(match[1], 10) : null;
 }
 
 function extractLeadingNumber(text) {
-  const match = text.match(/(?:lecture|lec|lesson|part|module|week|chapter|ep|episode|#|0*)(\d{1,4})/i)
+  const match = text.match(/(?:lecture|lec|lesson|part|module|week|chapter|episode|ep|#)\s*0*(\d{1,4})/i)
     || text.match(/^(\d{1,4})[\s._-]/);
   return match ? parseInt(match[1], 10) : 9999;
 }
 
 function classifyMediaFile(relativePath, rootFolderName, categoryOverride = 'auto') {
-  const normalized = relativePath.replace(/\/g, '/');
+  const normalized = relativePath.replace(/\\/g, '/');
   const segments = normalized.split('/').filter(Boolean);
   const fileName = segments[segments.length - 1] || 'Video';
   const parentFolders = segments.slice(0, -1);
@@ -46,7 +46,10 @@ function classifyMediaFile(relativePath, rootFolderName, categoryOverride = 'aut
   const tvMatch = fileName.match(/^(.*?)[\s._-]*[Ss](\d{1,2})[Ee](\d{1,3})/)
     || fileName.match(/^(.*?)[\s._-]*(\d{1,2})x(\d{1,3})/);
 
-  const hasCourseKeyword = COURSE_KEYWORDS.some((kw) => fullLower.includes(kw));
+  const tokens = new Set(fullLower.split(/[^a-z0-9]+/).filter(Boolean));
+  const hasCourseKeyword = COURSE_KEYWORDS.some((kw) =>
+    kw.includes(' ') ? fullLower.includes(kw) : tokens.has(kw)
+  );
 
   let libraryType = categoryOverride;
   if (!libraryType || libraryType === 'auto') {
@@ -122,7 +125,7 @@ function classifyMediaFile(relativePath, rootFolderName, categoryOverride = 'aut
     const year = extractYear(fileName);
     let movieTitle = cleanTitle(fileName);
     if (year) {
-      movieTitle = movieTitle.replace(new RegExp(`[\(\[\s]*${year}[\)\]\s]*.*$`), '').trim() || movieTitle;
+      movieTitle = movieTitle.replace(new RegExp(String.raw`[(\[\s]*${year}[)\]\s]*.*$`), '').trim() || movieTitle;
     }
 
     return {

@@ -223,7 +223,6 @@ class DriveManager {
       const info = await runCommand('diskutil', ['info', mountPath]);
       const uuidMatch = info.match(/Volume UUID:\s+([A-F0-9-]+)/i);
       const protoMatch = info.match(/Protocol:\s+([^\n]+)/i);
-]+)/i);
       const sizeMatch = info.match(/Disk Size:.*\((\d+)\s+Bytes\)/i);
       const isUsb = protoMatch ? /usb|thunderbolt|sd/i.test(protoMatch[1]) : true;
 
