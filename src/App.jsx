@@ -6,7 +6,7 @@ import {
   GraduationCap,
   Film,
   Tv,
-  FolderVideo,
+  Video,
   Sparkles,
   RefreshCw,
   X,
@@ -607,7 +607,7 @@ export default function App() {
                 filteredItems.filter((i) => i.library_type === 'other').length > 0 && (
                   <section>
                     <div className="flex items-center gap-2 mb-4">
-                      <FolderVideo className="w-5 h-5 text-[#e50914]" />
+                      <Video className="w-5 h-5 text-[#e50914]" />
                       <h2 className="text-lg font-bold text-white">Other Videos</h2>
                     </div>
 
