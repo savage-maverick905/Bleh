@@ -19,7 +19,7 @@ function cleanTitle(raw) {
   return raw
     .replace(/\.[^/.]+$/, '')
     .replace(/[._]+/g, ' ')
-    .replace(/(1080p|720p|2160p|4k|bluray|brrip|web-dl|webrip|hdtv|x264|x265|hevc|aac|dts|ac3|10bit|hdr|remux|yify|rarbg)/gi, '')
+    .replace(/\b(1080p|720p|2160p|4k|bluray|brrip|web-dl|webrip|hdtv|x264|x265|hevc|aac|dts|ac3|10bit|hdr|remux|yify|rarbg)\b/gi, '')
     .replace(/[\[\(]\s*[\]\)]/g, '')
     .replace(/\s{2,}/g, ' ')
     .trim();

@@ -64,7 +64,7 @@ class MediaScanner {
     if (!absPath || !fs.existsSync(absPath)) return;
 
     const watcher = chokidar.watch(absPath, {
-      ignored: /(^|[\/\])\../,
+      ignored: /(^|[/\\])\../,
       persistent: true,
       ignoreInitial: true,
       depth: 8,
