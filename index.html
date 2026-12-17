@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBLIVION</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0c0b0f;--card:#1a1821;--ink:#ece8f1;--dim:#948da1;--lamp:#e8b04b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif}
+h1,h2{font-family:Sitka,Georgia,serif;font-weight:400}h1{margin:0;letter-spacing:.12em}
+header,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 24px}header input{flex:1;min-width:160px}
+button,input,select{background:var(--card);color:var(--ink);border:1px solid #302c3b;border-radius:4px;padding:7px 11px;font:inherit}
+:focus-visible{outline:2px solid var(--lamp)}
+main{padding:0 24px 40px}.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.item{cursor:pointer;text-align:left;padding:0;border:0;background:none}
+.art{aspect-ratio:16/9;background:linear-gradient(150deg,#2b2438,#14121a) center/cover;display:flex;align-items:end;padding:10px;box-sizing:border-box;font:17px Sitka,Georgia,serif;overflow:hidden}
+.doc .art{aspect-ratio:2/3;border-left:5px solid var(--lamp)}
+.bar2{height:3px;background:var(--lamp)}small{color:var(--dim);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view{position:fixed;inset:0;background:#000;display:flex;flex-direction:column}#view[hidden]{display:none}
+#stage{flex:1;overflow:auto;min-height:0}video{width:100%;height:100%}
+#page{position:relative;margin:12px auto;width:max-content}.dark canvas{filter:invert(.9) hue-rotate(180deg)}
+.tl{position:absolute;inset:0;overflow:hidden;line-height:1}.tl span{position:absolute;color:transparent;white-space:pre;transform-origin:0 0}
+pre{white-space:pre-wrap;max-width:70ch;margin:20px auto;padding:0 16px;font:17px/1.7 Sitka,Georgia,serif}
+</style>
+<header><h1>OBLIVION</h1><input id="q" placeholder="Search your library" aria-label="Search">
+<select id="filter" aria-label="Filter"></select><button id="add">Choose folder</button><button id="rescan">Rescan</button><button id="fs">Fullscreen</button></header>
+<main id="home"></main>
+<div id="view" hidden><div class="bar" id="tools"></div><div id="stage"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin></script>
+<script src="app.js"></script></html>
